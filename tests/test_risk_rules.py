@@ -35,6 +35,8 @@ def _baseline_tx(**overrides):
 
 def test_high_risk_device_adds_risk():
     assert score_transaction(_baseline_tx(device_risk_score=85)) == 25
+    assert score_transaction(_baseline_tx(device_risk_score=65)) == 25
+    assert score_transaction(_baseline_tx(device_risk_score=64)) == 10
     assert score_transaction(_baseline_tx(device_risk_score=50)) == 10
 
 
